@@ -270,7 +270,11 @@ std::string CCEUBufType(DataType dtype) {
     return "int" + std::to_string(dtype.bits()) + "_t";
   if (dtype.is_uint())
     return "uint" + std::to_string(dtype.bits()) + "_t";
-  return "float";
+  LOG(FATAL) << "Unsupported CCE UB element type " << dtype
+             << ": bool is the SimdVF predicate type, so predicate payloads "
+             << "move through T.simd.pld/pst (T.simd.vld2 loads a pair of "
+             << "them), and byte-addressed data must be declared uint8";
+  return "";
 }
 
 struct PipePair {

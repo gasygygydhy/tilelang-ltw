@@ -17,8 +17,10 @@
 
 #include "ascend/op/builtin.h"
 #include "ascend/op/copy.h"
+#include "ascend/target_utils.h"
 #include "op/utils.h"
 
+#include <cmath>
 #include <functional>
 #include <vector>
 
@@ -56,6 +58,23 @@ private:
 
   static int64_t ComputeVRegSize(DataType dtype) {
     return 8 * 32 / (dtype.bits() / 8);
+  }
+
+  // True for a literal zero, peeling the casts a fill value is normalized
+  // through. -0.0 does not count: its FP8 encoding is 0x80, not the 0x00 byte
+  // that the byte-level fill path writes.
+  static bool IsZeroFillValue(const PrimExpr &value) {
+    PrimExpr current = value;
+    while (const auto *cast = current.as<CastNode>()) {
+      current = cast->value;
+    }
+    if (const auto *f = current.as<FloatImmNode>()) {
+      return f->value == 0.0 && !std::signbit(f->value);
+    }
+    if (const auto *i = current.as<IntImmNode>()) {
+      return i->value == 0;
+    }
+    return false;
   }
 
   static PrimExpr MatchIndexDType(const PrimExpr &value, DataType dtype) {
@@ -595,8 +614,27 @@ private:
       value = Cast(dtype, value);
     }
 
-    vreg_size_ = ComputeVRegSize(dtype);
-    elem_bits_ = dtype.bits();
+    // Element type of the register that carries the fill value. It differs from
+    // the buffer dtype where the CCE has no data register for that dtype:
+    // - bool storage is one byte per element, but boolx256 is the SimdVF
+    //   predicate type (256 bits) and there is no vec_t<bool>, so the value
+    //   travels in a uint8 register. It stays cast to bool on the way, which
+    //   lets C++ normalize any nonzero fill to the byte 1.
+    // - FP8 has no scalar broadcast every flavor accepts: fp8_e5_t is a
+    //   TileLang struct while the vector and __ubuf__ pointer types name the
+    //   CCE builtin. A zero fill writes the raw 0x00 byte through uint8
+    //   instead, which is how both E4M3 and E5M2 encode +0.
+    DataType reg_dtype = dtype;
+    if (dtype.is_bool()) {
+      reg_dtype = DataType::UInt(8);
+      value = Cast(reg_dtype, value);
+    } else if (IsAscendVectorizableFP8(dtype) && IsZeroFillValue(value)) {
+      reg_dtype = DataType::UInt(8);
+      value = IntImm(reg_dtype, 0);
+    }
+
+    vreg_size_ = ComputeVRegSize(reg_dtype);
+    elem_bits_ = reg_dtype.bits();
 
     // Fill the *region*, not the physical allocation. After
     // MaterializeMultiBuffer, an in-loop T.fill of a logical UB becomes a
@@ -612,7 +650,7 @@ private:
         << vreg_size_ << "), got region " << buf_region << " of buffer " << buf;
 
     int64_t nchunks = total / vreg_size_;
-    Var frag = MakeReg(dtype);
+    Var frag = MakeReg(reg_dtype);
     Var mask("mask", DataType::Bool(256));
     Var chunk("vchunk", DataType::Int(32));
 
