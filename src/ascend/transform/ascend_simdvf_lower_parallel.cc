@@ -60,92 +60,21 @@ private:
     return 8 * 32 / (dtype.bits() / 8);
   }
 
-  // Round-to-nearest-even rounding of a non-negative double to integer bits.
-  static uint32_t RoundToNearestEven(double value) {
-    double base = std::floor(value);
-    uint32_t bits = static_cast<uint32_t>(base);
-    double rest = value - base;
-    if (rest > 0.5) {
-      return bits + 1;
-    }
-    if (rest < 0.5) {
-      return bits;
-    }
-    return (bits & 1u) ? bits + 1u : bits; // ties to even
-  }
-
-  // Round-to-nearest-even narrowing of a float to the 8-bit FP8 encoding the
-  // Ascend registers carry. is_e4m3 selects E4M3FN (4 exponent bits, bias 7, 3
-  // mantissa bits, no Inf; the all-ones mantissa at the top exponent is NaN)
-  // over E5M2 (5 exponent bits, bias 15, 2 mantissa bits, IEEE-style Inf/NaN).
-  // Magnitudes above the largest finite value saturate (E4M3) or become Inf.
-  static uint8_t EncodeFp8ScalarByte(double x, bool is_e4m3) {
-    const int mant_bits = is_e4m3 ? 3 : 2;
-    const int exp_bits = 8 - 1 - mant_bits;
-    const int bias = (1 << (exp_bits - 1)) - 1;
-    const uint32_t sign = std::signbit(x) ? 1u : 0u;
-    const auto pack = [&](uint32_t bits) -> uint8_t {
-      return static_cast<uint8_t>((sign << 7) | bits);
-    };
-    if (std::isnan(x)) {
-      return pack(0x7F);
-    }
-    double mag = std::fabs(x);
-    if (std::isinf(mag)) {
-      // E4M3 has no Inf, so it saturates to its largest finite value (448).
-      return pack(is_e4m3 ? 0x7E : 0x7C);
-    }
-    if (mag == 0.0) {
-      // +0.0 is 0x00 and -0.0 is 0x80 for both formats.
-      return pack(0);
-    }
-    int exp2 = 0;
-    // mag == frac * 2^exp2 with frac in [0.5, 1).
-    double frac = std::frexp(mag, &exp2);
-    int field = exp2 - 1 + bias;
-    if (field < 1) {
-      // Subnormal: the mantissa counts multiples of 2^(1 - bias). Rounding up
-      // can carry into the smallest normal, which pack() encodes directly.
-      return pack(RoundToNearestEven(std::ldexp(mag, bias - 1) *
-                                     (1 << mant_bits)));
-    }
-    uint32_t mant =
-        RoundToNearestEven((std::ldexp(frac, 1) - 1.0) * (1 << mant_bits));
-    if (mant == (1u << mant_bits)) {
-      mant = 0;
-      field += 1;
-    }
-    if (is_e4m3) {
-      if (field > 15 || (field == 15 && mant == 7)) {
-        return pack(0x7E);
-      }
-    } else if (field > 30) {
-      return pack(0x7C);
-    }
-    return pack((static_cast<uint32_t>(field) << mant_bits) | mant);
-  }
-
-  // The byte an fp8 fill broadcasts. A fill value is a literal constant, so its
-  // fp8 encoding is computed here on the host: the CCE compiler does not accept
-  // an fp8 scalar broadcast at all (it crashes while generating LLVM IR for
-  // vdup<fp8_*>), which is why an fp8 fill always travels as raw bytes.
-  static uint8_t EncodeFp8FillByte(const PrimExpr &value, DataType dtype) {
+  // True for a literal zero, peeling the casts a fill value is normalized
+  // through. -0.0 does not count: its FP8 encoding is 0x80, not the 0x00 byte
+  // that the byte-level fill path writes.
+  static bool IsZeroFillValue(const PrimExpr &value) {
     PrimExpr current = value;
     while (const auto *cast = current.as<CastNode>()) {
       current = cast->value;
     }
-    double x = 0.0;
     if (const auto *f = current.as<FloatImmNode>()) {
-      x = f->value;
-    } else if (const auto *i = current.as<IntImmNode>()) {
-      x = static_cast<double>(i->value);
-    } else {
-      ICHECK(false) << "T.fill of an fp8 buffer inside SimdVF requires a "
-                       "compile-time constant value, got "
-                    << value;
+      return f->value == 0.0 && !std::signbit(f->value);
     }
-    return EncodeFp8ScalarByte(x, dtype.is_float8_e4m3() ||
-                                      dtype.is_float8_e4m3fn());
+    if (const auto *i = current.as<IntImmNode>()) {
+      return i->value == 0;
+    }
+    return false;
   }
 
   static PrimExpr MatchIndexDType(const PrimExpr &value, DataType dtype) {
@@ -691,17 +620,17 @@ private:
     //   predicate type (256 bits) and there is no vec_t<bool>, so the value
     //   travels in a uint8 register. It stays cast to bool on the way, which
     //   lets C++ normalize any nonzero fill to the byte 1.
-    // - Any FP8 fill writes raw bytes through uint8 instead of an fp8 scalar
-    //   broadcast: the CCE compiler crashes generating LLVM IR for vdup<fp8_*>,
-    //   so an fp8 fill never names an fp8 scalar type. The fill value is a
-    //   compile-time constant, so its fp8 encoding is computed on the host.
+    // - A zero FP8 fill writes the raw 0x00 byte through uint8 instead of the
+    //   fp8 scalar broadcast: 0x00 is +0 for both E4M3 and E5M2, so the zero
+    //   path need not name an fp8 scalar type. Non-zero values use the fp8
+    //   scalar broadcast, whose scalar type is the CCE builtin.
     DataType reg_dtype = dtype;
     if (dtype.is_bool()) {
       reg_dtype = DataType::UInt(8);
       value = Cast(reg_dtype, value);
-    } else if (IsAscendVectorizableFP8(dtype)) {
+    } else if (IsAscendVectorizableFP8(dtype) && IsZeroFillValue(value)) {
       reg_dtype = DataType::UInt(8);
-      value = IntImm(reg_dtype, EncodeFp8FillByte(value, dtype));
+      value = IntImm(reg_dtype, 0);
     }
 
     vreg_size_ = ComputeVRegSize(reg_dtype);

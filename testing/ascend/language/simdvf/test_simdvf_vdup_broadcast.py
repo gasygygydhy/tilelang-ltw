@@ -6,14 +6,10 @@ compared in isolation. An 8-bit element fills one 2048-bit vector register with
 256 lanes, so int8 and fp8 share the lane count and the store shape; only the
 register type differs.
 
-int8 has a data register, so its own value type broadcasts directly
-(``vdup<int8_t>``). fp8 does not survive that path: naming an fp8 scalar type in
-the broadcast (``vdup<fp8_e4_t>``) makes the CCE compiler crash while generating
-LLVM IR, so an fp8 broadcast carries the raw byte in a uint8 register instead
-(``vdup<uint8_t>``).
+int8 broadcasts its own value type (``vdup<int8_t>``). fp8 broadcasts through
+its CCE builtin scalar type (``vdup<fp8_e4_t>`` / ``vdup<fp8_e5_t>``), which is
+the path that decides whether the CANN package supports an fp8 scalar broadcast.
 """
-
-import re
 
 import pytest
 import torch
@@ -41,14 +37,14 @@ def int8_broadcast_kernel(value):
     return broadcast_kernel("int8", T.int8(value), "int8")
 
 
-def fp8_byte_broadcast_kernel(dtype, byte):
-    """Broadcast the raw fp8 byte through a uint8 register."""
-    return broadcast_kernel(dtype, T.uint8(byte), "uint8")
+def fp8_broadcast_kernel(dtype, value):
+    """Native fp8 broadcast.
 
-
-def fp8_typed_broadcast_kernel(dtype):
-    """An fp8-typed broadcast, kept only to pin the path the CCE rejects."""
-    return broadcast_kernel(dtype, T.float32(1.0), dtype)
+    The scalar is cast to the fp8 element type before the broadcast, which is
+    the same scalar form T.fill feeds to vdup, so this reproduces the fill path
+    rather than passing a bare float32 literal.
+    """
+    return broadcast_kernel(dtype, T.cast(T.float32(value), dtype), dtype)
 
 
 def test_int8_broadcast_uses_an_int8_register():
@@ -60,26 +56,11 @@ def test_int8_broadcast_uses_an_int8_register():
 
 
 @pytest.mark.parametrize("dtype, fp8_type", [("float8_e4m3fn", "fp8_e4_t"), ("float8_e5m2", "fp8_e5_t")])
-def test_fp8_typed_broadcast_names_an_fp8_scalar(dtype, fp8_type):
-    """An fp8-typed vdup lowers onto ``vdup<fp8_*>``.
-
-    That form is what the CCE compiler cannot compile (it crashes generating
-    LLVM IR), so an fp8 fill never takes this path; it broadcasts bytes instead
-    (see `test_fp8_byte_broadcast_uses_a_uint8_register`).
-    """
-    source = tilelang.lower(fp8_typed_broadcast_kernel(dtype), target="ascend").kernel_source
+def test_fp8_broadcast_names_an_fp8_scalar(dtype, fp8_type):
+    """An fp8 broadcast lowers onto the fp8 scalar register ``vdup<fp8_*>``."""
+    source = tilelang.lower(fp8_broadcast_kernel(dtype, 1.0), target="ascend").kernel_source
     assert f"simd_inst::vdup<{fp8_type}>(" in source
     assert "simd_inst::vdup<uint8_t>(" not in source
-
-
-@pytest.mark.parametrize("dtype, byte", [("float8_e4m3fn", 0x38), ("float8_e5m2", 0x3C)])
-def test_fp8_byte_broadcast_uses_a_uint8_register(dtype, byte):
-    """An fp8 broadcast carries its raw byte in a uint8 register instead."""
-    source = tilelang.lower(fp8_byte_broadcast_kernel(dtype, byte), target="ascend").kernel_source
-    vdup_line = next(line for line in source.splitlines() if "simd_inst::vdup<uint8_t>(" in line)
-    assert re.search(rf"\b({byte}|0x{byte:02x})\b", vdup_line)
-    assert "simd_inst::vdup<fp8_" not in source
-    assert "(__ubuf__ uint8_t*)" in source
 
 
 def test_int8_broadcast_npu():
@@ -90,12 +71,12 @@ def test_int8_broadcast_npu():
     assert torch.equal(out.cpu(), torch.full((N,), value, dtype=torch.int8))
 
 
-@pytest.mark.parametrize("dtype, value, byte", [("float8_e4m3fn", 1.0, 0x38), ("float8_e5m2", 1.0, 0x3C)])
-def test_fp8_byte_broadcast_npu(dtype, value, byte):
-    compiled = tilelang.compile(fp8_byte_broadcast_kernel(dtype, byte), target="ascend", out_idx=-1)
+@pytest.mark.parametrize("dtype", ["float8_e4m3fn", "float8_e5m2"])
+def test_fp8_broadcast_npu(dtype):
+    compiled = tilelang.compile(fp8_broadcast_kernel(dtype, 1.0), target="ascend", out_idx=-1)
     out = compiled()
     torch.npu.synchronize()
-    expected = torch.full((N,), value, dtype=torch.float32).to(getattr(torch, dtype))
+    expected = torch.full((N,), 1.0, dtype=torch.float32).to(getattr(torch, dtype))
     assert torch.equal(out.cpu().view(torch.uint8), expected.view(torch.uint8))
 
 
