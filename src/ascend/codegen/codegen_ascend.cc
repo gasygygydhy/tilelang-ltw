@@ -3395,31 +3395,23 @@ void CodeGenTileLangAscend::VisitExpr_(const CastNode *op,
   ICHECK_EQ(target_ty.lanes(), from_ty.lanes());
 
   if (from_ty.is_scalar()) {
-    // In SimdVF the scalar feeds CCE builtin intrinsics, so it must name the
-    // CCE builtin fp8 type (fp8_e4_t / fp8_e5_t). In SimtVF the scalar is a
-    // per-lane value and relies on the TileLang struct's float conversions.
-    auto scalar_fp8_type = [this](DataType t) {
-      return IsInsideSimtVF() ? GetAscendFP8ScalarValueType(t)
-                              : GetAscendFP8Type(t);
-    };
-
     if (from_ty.is_float() && from_ty.bits() == 32 &&
         tl::IsAscendVectorizableFP8(target_ty)) {
-      os << scalar_fp8_type(target_ty) << "(";
+      os << GetAscendFP8ScalarValueType(target_ty) << "(";
       PrintExpr(op->value, os);
       os << ")";
       return;
     }
 
     if (from_ty.is_float16() && tl::IsAscendVectorizableFP8(target_ty)) {
-      os << scalar_fp8_type(target_ty) << "(static_cast<float>(";
+      os << GetAscendFP8ScalarValueType(target_ty) << "(static_cast<float>(";
       PrintExpr(op->value, os);
       os << "))";
       return;
     }
 
     if (from_ty.is_bfloat16() && tl::IsAscendVectorizableFP8(target_ty)) {
-      os << scalar_fp8_type(target_ty) << "(__bfloat162float(";
+      os << GetAscendFP8ScalarValueType(target_ty) << "(__bfloat162float(";
       PrintExpr(op->value, os);
       os << "))";
       return;

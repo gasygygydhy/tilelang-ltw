@@ -1,5 +1,7 @@
 """On-device T.fill inside SimdVF, including multi-buffered pipeline slots."""
 
+import re
+
 import pytest
 import tilelang
 import tilelang.ascend.language as T
@@ -128,18 +130,21 @@ def test_simdvf_fill_fp8_zero_broadcasts_bytes(dtype):
 
 
 @pytest.mark.parametrize(
-    "dtype, scalar",
-    [("float8_e4m3fn", "fp8_e4_t"), ("float8_e5m2", "fp8_e5_t")],
+    "dtype, byte",
+    [("float8_e4m3fn", 0x38), ("float8_e5m2", 0x3C)],
 )
-def test_simdvf_fill_fp8_nonzero_broadcasts_fp8_scalar(dtype, scalar):
-    """A non-zero FP8 fill broadcasts through the fp8 scalar register.
+def test_simdvf_fill_fp8_nonzero_broadcasts_bytes(dtype, byte):
+    """A non-zero FP8 fill broadcasts its raw fp8 byte through uint8.
 
-    The register and the scalar both name the CCE builtin fp8 type, so the
-    broadcast does not fall back to the uint8 byte path used for zero.
+    The CCE compiler crashes generating LLVM IR for an fp8 scalar broadcast, so
+    the host encodes the fill value (1.0 is 0x38 in E4M3, 0x3C in E5M2) and the
+    fill takes the same uint8 byte path as the zero fill.
     """
     source = tilelang.lower(fp8_fill_kernel(dtype, 1.0), target="ascend").kernel_source
-    assert f"simd_inst::vdup<{scalar}>(" in source
-    assert "simd_inst::vdup<uint8_t>(" not in source
+    vdup_line = next(line for line in source.splitlines() if "simd_inst::vdup<uint8_t>(" in line)
+    assert re.search(rf"\b({byte}|0x{byte:02x})\b", vdup_line)
+    assert "simd_inst::vdup<fp8_" not in source
+    assert "(__ubuf__ uint8_t*)" in source
 
 
 def test_simdvf_fill_bool_ub_npu():
@@ -165,11 +170,12 @@ def test_simdvf_fill_fp8_zero_npu(dtype):
 
 
 @pytest.mark.parametrize("dtype", ["float8_e4m3fn", "float8_e5m2"])
-def test_simdvf_fill_fp8_nonzero_npu(dtype):
-    compiled = tilelang.compile(fp8_fill_kernel(dtype, 1.0), target="ascend", out_idx=-1)
+@pytest.mark.parametrize("value", [1.0, 2.0, 0.5, -1.0])
+def test_simdvf_fill_fp8_nonzero_npu(dtype, value):
+    compiled = tilelang.compile(fp8_fill_kernel(dtype, value), target="ascend", out_idx=-1)
     out = compiled()
     torch.npu.synchronize()
-    expected = torch.full((256,), 1.0, dtype=torch.float32).to(getattr(torch, dtype))
+    expected = torch.full((256,), value, dtype=torch.float32).to(getattr(torch, dtype))
     assert torch.equal(out.cpu().view(torch.uint8), expected.view(torch.uint8))
 
 
