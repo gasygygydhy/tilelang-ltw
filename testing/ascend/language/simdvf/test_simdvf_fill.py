@@ -90,16 +90,20 @@ def bool_fill_kernel(value):
     return kernel
 
 
-def fp8_zero_fill_kernel(dtype):
+def fp8_fill_kernel(dtype, value):
     @T.prim_func
     def kernel(O: T.Buffer((256,), dtype)):
         with T.Kernel(1):
             temp = T.alloc_shared((256,), dtype)
             with T.SimdVF():
-                T.fill(temp, 0.0)
+                T.fill(temp, value)
             T.copy(temp, O)
 
     return kernel
+
+
+def fp8_zero_fill_kernel(dtype):
+    return fp8_fill_kernel(dtype, 0.0)
 
 
 def test_simdvf_fill_bool_ub_broadcasts_bytes():
@@ -123,6 +127,21 @@ def test_simdvf_fill_fp8_zero_broadcasts_bytes(dtype):
     assert "(__ubuf__ uint8_t*)" in source
 
 
+@pytest.mark.parametrize(
+    "dtype, scalar",
+    [("float8_e4m3fn", "fp8_e4_t"), ("float8_e5m2", "fp8_e5_t")],
+)
+def test_simdvf_fill_fp8_nonzero_broadcasts_fp8_scalar(dtype, scalar):
+    """A non-zero FP8 fill broadcasts through the fp8 scalar register.
+
+    The register and the scalar both name the CCE builtin fp8 type, so the
+    broadcast does not fall back to the uint8 byte path used for zero.
+    """
+    source = tilelang.lower(fp8_fill_kernel(dtype, 1.0), target="ascend").kernel_source
+    assert f"simd_inst::vdup<{scalar}>(" in source
+    assert "simd_inst::vdup<uint8_t>(" not in source
+
+
 def test_simdvf_fill_bool_ub_npu():
     compiled = tilelang.compile(bool_fill_kernel(True), target="ascend", out_idx=-1)
     out = compiled()
@@ -143,6 +162,15 @@ def test_simdvf_fill_fp8_zero_npu(dtype):
     out = compiled()
     torch.npu.synchronize()
     assert torch.equal(out.cpu().view(torch.uint8), torch.zeros((256,), dtype=torch.uint8))
+
+
+@pytest.mark.parametrize("dtype", ["float8_e4m3fn", "float8_e5m2"])
+def test_simdvf_fill_fp8_nonzero_npu(dtype):
+    compiled = tilelang.compile(fp8_fill_kernel(dtype, 1.0), target="ascend", out_idx=-1)
+    out = compiled()
+    torch.npu.synchronize()
+    expected = torch.full((256,), 1.0, dtype=torch.float32).to(getattr(torch, dtype))
+    assert torch.equal(out.cpu().view(torch.uint8), expected.view(torch.uint8))
 
 
 @pytest.mark.parametrize("start", [1, 4])

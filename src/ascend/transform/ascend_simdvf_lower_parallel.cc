@@ -620,10 +620,10 @@ private:
     //   predicate type (256 bits) and there is no vec_t<bool>, so the value
     //   travels in a uint8 register. It stays cast to bool on the way, which
     //   lets C++ normalize any nonzero fill to the byte 1.
-    // - FP8 has no scalar broadcast every flavor accepts: fp8_e5_t is a
-    //   TileLang struct while the vector and __ubuf__ pointer types name the
-    //   CCE builtin. A zero fill writes the raw 0x00 byte through uint8
-    //   instead, which is how both E4M3 and E5M2 encode +0.
+    // - A zero FP8 fill writes the raw 0x00 byte through uint8 instead of the
+    //   fp8 scalar broadcast: 0x00 is +0 for both E4M3 and E5M2, so the zero
+    //   path need not name an fp8 scalar type. Non-zero values use the fp8
+    //   scalar broadcast, whose scalar type is the CCE builtin.
     DataType reg_dtype = dtype;
     if (dtype.is_bool()) {
       reg_dtype = DataType::UInt(8);
