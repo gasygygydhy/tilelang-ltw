@@ -1,0 +1,1347 @@
+
+[
+  {
+    "src": "uint8",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint8 -> bfloat16 has no supported conversion: `uint8 -> bfloat16` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint8",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint8 -> float8_e4m3fn has no supported conversion: `uint8 -> float8_e4m3fn` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint8",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint8 -> float8_e5m2 has no supported conversion: `uint8 -> float8_e5m2` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint8",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint8 -> bool has no supported conversion: `uint8 -> bool` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int8",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int8 -> bfloat16 has no supported conversion: `int8 -> bfloat16` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int8",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int8 -> float8_e4m3fn has no supported conversion: `int8 -> float8_e4m3fn` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int8",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int8 -> float8_e5m2 has no supported conversion: `int8 -> float8_e5m2` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int8",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int8 -> bool has no supported conversion: `int8 -> bool` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint16",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint16 -> bfloat16 has no supported conversion: `uint16 -> bfloat16` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint16",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint16 -> float8_e4m3fn has no supported conversion: `uint16 -> float8_e4m3fn` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint16",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint16 -> float8_e5m2 has no supported conversion: `uint16 -> float8_e5m2` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint16",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint16 -> bool has no supported conversion: `uint16 -> bool` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int16",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int16 -> bfloat16 has no supported conversion: `int16 -> bfloat16` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int16",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int16 -> float8_e4m3fn has no supported conversion: `int16 -> float8_e4m3fn` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int16",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int16 -> float8_e5m2 has no supported conversion: `int16 -> float8_e5m2` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int16",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int16 -> bool has no supported conversion: `int16 -> bool` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint32",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint32 -> bfloat16 has no supported conversion: `uint32 -> bfloat16` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint32",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint32 -> float8_e4m3fn has no supported conversion: `uint32 -> float8_e4m3fn` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint32",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint32 -> float8_e5m2 has no supported conversion: `uint32 -> float8_e5m2` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint32",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast uint32 -> bool has no supported conversion: `uint32 -> bool` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int32",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int32 -> bfloat16 has no supported conversion: `int32 -> bfloat16` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int32",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int32 -> float8_e4m3fn has no supported conversion: `int32 -> float8_e4m3fn` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int32",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int32 -> float8_e5m2 has no supported conversion: `int32 -> float8_e5m2` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "int32",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast int32 -> bool has no supported conversion: `int32 -> bool` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint64",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `a` element dtype uint64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "uint64",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `a` element dtype uint64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "uint64",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `a` element dtype uint64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "uint64",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `a` element dtype uint64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "int64",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `a` element dtype int64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "int64",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `a` element dtype int64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "int64",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `a` element dtype int64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "int64",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `a` element dtype int64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "float16",
+    "dst": "uint32",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float16 -> uint32 has no supported conversion: `float16 -> uint32` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float16",
+    "dst": "uint64",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `c` element dtype uint64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "float16",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float16 -> bfloat16 has no supported conversion: `float16 -> bfloat16` (VMI, lanes=128): cross-family f16 <-> bf16 narrowing has no validated rounding semantics; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float16",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float16 -> float8_e4m3fn has no supported conversion: `float16 -> float8_e4m3fn` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float16",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float16 -> float8_e5m2 has no supported conversion: `float16 -> float8_e5m2` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float16",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float16 -> bool has no supported conversion: `float16 -> bool` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float32",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "RuntimeError: PTO lowering failed."
+  },
+  {
+    "src": "float32",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "RuntimeError: PTO lowering failed."
+  },
+  {
+    "src": "float32",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "RuntimeError: PTO lowering failed."
+  },
+  {
+    "src": "float32",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float32 -> bool has no supported conversion: `float32 -> bool` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "uint8",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bfloat16 -> uint8 has no supported conversion: `bfloat16 -> uint8` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "int8",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bfloat16 -> int8 has no supported conversion: `bfloat16 -> int8` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "uint16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bfloat16 -> uint16 has no supported conversion: `bfloat16 -> uint16` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "int16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bfloat16 -> int16 has no supported conversion: `bfloat16 -> int16` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "uint32",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bfloat16 -> uint32 has no supported conversion: `bfloat16 -> uint32` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "int32",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bfloat16 -> int32 has no supported conversion: `bfloat16 -> int32` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "uint64",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `c` element dtype uint64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "int64",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `c` element dtype int64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "float16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bfloat16 -> float16 has no supported conversion: `bfloat16 -> float16` (VMI, lanes=128): cross-family f16 <-> bf16 narrowing has no validated rounding semantics; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "float32",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "RuntimeError: PTO lowering failed."
+  },
+  {
+    "src": "bfloat16",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bfloat16 -> float8_e4m3fn has no supported conversion: `bfloat16 -> float8_e4m3fn` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bfloat16 -> float8_e5m2 has no supported conversion: `bfloat16 -> float8_e5m2` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bfloat16 -> bool has no supported conversion: `bfloat16 -> bool` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "uint8",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e4m3fn -> uint8 has no supported conversion: `float8_e4m3fn -> uint8` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "int8",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e4m3fn -> int8 has no supported conversion: `float8_e4m3fn -> int8` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "uint16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e4m3fn -> uint16 has no supported conversion: `float8_e4m3fn -> uint16` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "int16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e4m3fn -> int16 has no supported conversion: `float8_e4m3fn -> int16` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "uint32",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e4m3fn -> uint32 has no supported conversion: `float8_e4m3fn -> uint32` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "int32",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e4m3fn -> int32 has no supported conversion: `float8_e4m3fn -> int32` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "uint64",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `c` element dtype uint64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "int64",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `c` element dtype int64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "float16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e4m3fn -> float16 has no supported conversion: `float8_e4m3fn -> float16` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "float32",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "RuntimeError: PTO lowering failed."
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e4m3fn -> bfloat16 has no supported conversion: `float8_e4m3fn -> bfloat16` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e4m3fn -> float8_e5m2 has no supported conversion: `float8_e4m3fn -> float8_e5m2` (VMI, lanes=128): conversions between the two FP8 types are not supported (they are not a reinterpretation) [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e4m3fn -> bool has no supported conversion: `float8_e4m3fn -> bool` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "uint8",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e5m2 -> uint8 has no supported conversion: `float8_e5m2 -> uint8` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "int8",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e5m2 -> int8 has no supported conversion: `float8_e5m2 -> int8` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "uint16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e5m2 -> uint16 has no supported conversion: `float8_e5m2 -> uint16` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "int16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e5m2 -> int16 has no supported conversion: `float8_e5m2 -> int16` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "uint32",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e5m2 -> uint32 has no supported conversion: `float8_e5m2 -> uint32` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "int32",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e5m2 -> int32 has no supported conversion: `float8_e5m2 -> int32` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "uint64",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `c` element dtype uint64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "int64",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: buffer `c` element dtype int64 is not supported by the unified element addressing (no sub-byte packed types, no pre-vectorized elements, no FP64, 8/16/32-bit widths only) [at region #0 (lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "float16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e5m2 -> float16 has no supported conversion: `float8_e5m2 -> float16` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "float32",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "RuntimeError: PTO lowering failed."
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e5m2 -> bfloat16 has no supported conversion: `float8_e5m2 -> bfloat16` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e5m2 -> float8_e4m3fn has no supported conversion: `float8_e5m2 -> float8_e4m3fn` (VMI, lanes=128): conversions between the two FP8 types are not supported (they are not a reinterpretation) [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "bool",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast float8_e5m2 -> bool has no supported conversion: `float8_e5m2 -> bool` (VMI, lanes=128): FP8 -> FP16/BF16 and FP8 <-> integer are out of scope; convert through float32 explicitly [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bool",
+    "dst": "bfloat16",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bool -> bfloat16 has no supported conversion: `bool -> bfloat16` (VMI, lanes=128): float <-> integer conversions need per-combination rounding/overflow validation [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bool",
+    "dst": "float8_e4m3fn",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bool -> float8_e4m3fn has no supported conversion: `bool -> float8_e4m3fn` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "bool",
+    "dst": "float8_e5m2",
+    "target": "pto",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: [VerifyParallelToPTO] dtype: Cast bool -> float8_e5m2 has no supported conversion: `bool -> float8_e5m2` (VMI, lanes=128): the FP8 conversion instructions take a float32 source; convert to float32 explicitly first [at region #0, unit #0 (loop var `i`, extent 256, lanes 128)]"
+  },
+  {
+    "src": "uint8",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "uint8",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "uint8",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "uint8",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "int8",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "int8",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "int8",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "int8",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "uint16",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "uint16",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "uint16",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "uint16",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "int16",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "int16",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "int16",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "int16",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "uint32",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "uint32",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "uint32",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "uint32",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "int32",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "int32",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "int32",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "int32",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "uint64",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "uint64",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "uint64",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "uint64",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "int64",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "int64",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "int64",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "int64",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "float16",
+    "dst": "uint32",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint32\", a[i])"
+  },
+  {
+    "src": "float16",
+    "dst": "uint64",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint64\", a[i])"
+  },
+  {
+    "src": "float16",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "float16",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "float16",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "float16",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "float32",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "float32",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "float32",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "float32",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "uint8",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint8\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "int8",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int8\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "uint16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint16\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "int16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int16\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "uint32",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint32\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "int32",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int32\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "uint64",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint64\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "int64",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int64\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "float16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float16\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "float32",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float32\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "bfloat16",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "uint8",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint8\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "int8",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int8\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "uint16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint16\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "int16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int16\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "uint32",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint32\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "int32",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int32\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "uint64",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint64\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "int64",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int64\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "float16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float16\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "float32",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float32\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  },
+  {
+    "src": "float8_e4m3fn",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "uint8",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint8\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "int8",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int8\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "uint16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint16\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "int16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int16\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "uint32",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint32\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "int32",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int32\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "uint64",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"uint64\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "int64",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"int64\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "float16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float16\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "float32",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float32\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "float8_e5m2",
+    "dst": "bool",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bool\", a[i])"
+  },
+  {
+    "src": "bool",
+    "dst": "bfloat16",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"bfloat16\", a[i])"
+  },
+  {
+    "src": "bool",
+    "dst": "float8_e4m3fn",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e4m3fn\", a[i])"
+  },
+  {
+    "src": "bool",
+    "dst": "float8_e5m2",
+    "target": "ascend",
+    "stage": "compile",
+    "ok": false,
+    "info": "InternalError: AscendSimdVFLowerParallel: unsupported expr: T.Cast(\"float8_e5m2\", a[i])"
+  }
+]
