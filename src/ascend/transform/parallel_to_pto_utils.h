@@ -343,7 +343,14 @@ LaneUse AnalyzeLaneUseMeta(const PrimExpr &expr, LaneUseContext *ctx,
  *    feasibility is guessed here;
  *  - VMI non-integer: a real conversion action for f16/bf16/FP8 -> f32
  *    (empty options are not a no-op) and for f32 -> f16/bf16/FP8 with the
- *    existing rounding/saturation policy.
+ *    existing rounding/saturation policy;
+ *  - VMI through-float32: a pair the single-instruction matrix does not
+ *    expose (float <-> integer, FP8 <-> FP16/BF16/integer, f16 <-> bf16,
+ *    FP8 <-> FP8) becomes an equivalent chain whose every rung is one matrix
+ *    primitive; the chain's own rounding/saturation policy is pinned, so an
+ *    explicit hint is mapped onto the final rung or rejected.  A bool operand
+ *    is still rejected: a bool vector is a mask register with no conversion
+ *    primitive.
  *
  * `cast` carries the backend annotations written by the frontend cast
  * helpers (rounding mode, saturation flag, stochastic rbits operand). They

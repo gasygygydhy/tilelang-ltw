@@ -534,11 +534,17 @@ bool IsSupportedElementDType(DataType dtype) {
     // would be unreachable.
     return false;
   }
-  // The PTO codegen only maps 8/16/32-bit scalars; unusual widths (int24) and
-  // FP64 (no scalar-type mapping) are rejected for buffers and arithmetic
-  // alike by the width rule below, not just inside Cast planning.
+  // The PTO codegen maps 8/16/32/64-bit scalars; unusual widths (int24) and
+  // FP64 (no scalar-type mapping) are rejected here so they cannot slip
+  // through the same-type fast path inside Cast planning.  The 64-bit
+  // integer widths are admitted because int64/uint64 buffers feed the
+  // integer<->float conversion matrix through an explicit float32
+  // decomposition (see BuildThroughFloat32Steps).
+  if (dtype.is_float() && dtype.bits() == 64) {
+    return false;
+  }
   if (!dtype.is_bool() && dtype.bits() != 8 && dtype.bits() != 16 &&
-      dtype.bits() != 32) {
+      dtype.bits() != 32 && dtype.bits() != 64) {
     return false;
   }
   return dtype.is_float() || dtype.is_bfloat16() || dtype.is_int() ||
@@ -1366,6 +1372,112 @@ bool ValidateIntegerCastAttributes(const CastAttributes &attrs, bool narrowing,
   return true;
 }
 
+bool IsFloat32Type(DataType dtype) {
+  return dtype.is_float() && dtype.bits() == 32;
+}
+
+/*! Build the validated step sequence that converts \p from to \p to by going
+ * through float32.  Only conversions the PTO matrix exposes as single vcvt /
+ * vinterpret_cast primitives are emitted, so a plan never needs a composite
+ * instruction.
+ *
+ * Integer sources reach float32 exactly: an unsigned value is zero-extended
+ * to a width where re-viewing the register as signed cannot change it (a
+ * uint16 fits in int32, a uint32 fits in int64), so only the final float
+ * rounding is lossy.  uint64 can only be re-viewed as int64, so values at or
+ * above 2^63 change sign; that limitation is inherent to the missing
+ * uint64->float instruction and is documented at the call sites.
+ *
+ * Float16/bfloat16 and both FP8 types round-trip through float32, which is
+ * the only rung the matrix exposes for the cross-family (f16 <-> bf16) and
+ * FP8 <-> integer directions.
+ *
+ * Returns false with \p why for a pair outside the supported element set.
+ * Boolean operands never reach here: they need a compare/select lowering
+ * rather than a conversion chain. */
+bool BuildThroughFloat32Steps(DataType from, DataType to,
+                              std::vector<VectorCastStep> *steps,
+                              std::string *why) {
+  const bool from_int = from.is_int() || from.is_uint();
+  const bool to_int = to.is_int() || to.is_uint();
+  const DataType f32 = DataType::Float(32);
+  const DataType f16 = DataType::Float(16);
+  auto push = [&](VectorCastOp op, DataType a, DataType b,
+                  const std::string &rounding = "",
+                  const std::string &saturate = "") {
+    steps->push_back({op, a, b, rounding, saturate});
+  };
+
+  // --- source side: every admitted source reaches float32 ---------------
+  if (IsFloat32Type(from)) {
+    // already float32
+  } else if (from_int) {
+    if (from.is_int() && from.bits() >= 16) {
+      // f32 <- i16 / i32 / i64 is a direct conversion.
+      push(VectorCastOp::kNonIntegerConvert, from, f32);
+    } else if (from.bits() == 8) {
+      // i8 / u8 reach f16 directly, then widen to f32.
+      push(VectorCastOp::kNonIntegerConvert, from, f16);
+      push(VectorCastOp::kNonIntegerConvert, f16, f32);
+    } else if (from == DataType::UInt(16)) {
+      push(VectorCastOp::kIntegerExtend, from, DataType::UInt(32));
+      push(VectorCastOp::kIntegerReinterpret, DataType::UInt(32),
+           DataType::Int(32));
+      push(VectorCastOp::kNonIntegerConvert, DataType::Int(32), f32);
+    } else if (from == DataType::UInt(32)) {
+      push(VectorCastOp::kIntegerExtend, from, DataType::UInt(64));
+      push(VectorCastOp::kIntegerReinterpret, DataType::UInt(64),
+           DataType::Int(64));
+      push(VectorCastOp::kNonIntegerConvert, DataType::Int(64), f32);
+    } else if (from == DataType::UInt(64)) {
+      push(VectorCastOp::kIntegerReinterpret, from, DataType::Int(64));
+      push(VectorCastOp::kNonIntegerConvert, DataType::Int(64), f32);
+    } else {
+      *why = "no through-float32 route from this integer type";
+      return false;
+    }
+  } else if (IsHalfOrBfloat16(from) || IsSupportedFloat8(from)) {
+    push(VectorCastOp::kNonIntegerConvert, from, f32);
+  } else {
+    *why = "no through-float32 route from this element type";
+    return false;
+  }
+
+  // --- target side: float32 reaches every admitted target ---------------
+  if (IsFloat32Type(to)) {
+    // already float32
+  } else if (to_int) {
+    if (to.is_int() && to.bits() >= 16) {
+      push(VectorCastOp::kNonIntegerConvert, f32, to, "R", "SAT");
+    } else if (to.bits() == 8) {
+      // f32 -> f16 -> i8/u8; the f16 rung is narrower than f32 but still
+      // wider than either 8-bit integer range.
+      push(VectorCastOp::kNonIntegerConvert, f32, f16, "R", "NOSAT");
+      push(VectorCastOp::kNonIntegerConvert, f16, to, "R", "SAT");
+    } else if (to == DataType::UInt(16)) {
+      push(VectorCastOp::kNonIntegerConvert, f32, DataType::Int(32), "R", "SAT");
+      push(VectorCastOp::kIntegerTruncate, DataType::Int(32), to, "", "NOSAT");
+    } else if (to == DataType::UInt(32)) {
+      push(VectorCastOp::kNonIntegerConvert, f32, DataType::Int(64), "R", "SAT");
+      push(VectorCastOp::kIntegerTruncate, DataType::Int(64), to, "", "NOSAT");
+    } else if (to == DataType::UInt(64)) {
+      push(VectorCastOp::kNonIntegerConvert, f32, DataType::Int(64), "R", "SAT");
+      push(VectorCastOp::kIntegerReinterpret, DataType::Int(64), to);
+    } else {
+      *why = "no through-float32 route to this integer type";
+      return false;
+    }
+  } else if (IsHalfOrBfloat16(to)) {
+    push(VectorCastOp::kNonIntegerConvert, f32, to, "R", "NOSAT");
+  } else if (IsSupportedFloat8(to)) {
+    push(VectorCastOp::kNonIntegerConvert, f32, to, "R", "SAT");
+  } else {
+    *why = "no through-float32 route to this element type";
+    return false;
+  }
+  return true;
+}
+
 Optional<CastPlan> PlanScalarValueCast(const CastNode *cast,
                                        const CastAttributes &attrs,
                                        const std::string &pair,
@@ -1487,12 +1599,64 @@ PlanVectorValueCast(const CastNode *cast, const CastContext &context,
         {VectorCastOp::kIntegerReinterpret, intermediate, to, "", ""});
     return CastPlan{plan};
   }
+  // A conversion outside the single-instruction matrix is lowered as an
+  // equivalent chain through float32 when every rung of that chain is itself
+  // in the matrix (see BuildThroughFloat32Steps).  An explicit hint cannot be
+  // honoured by such a chain, so it is either mapped onto the chain's final
+  // rung (FP8 targets keep their own rounding policy) or reported — it is
+  // never dropped silently.
+  auto plan_through_f32 = [&](bool fp8_target,
+                              const std::string &fallback) -> Optional<CastPlan> {
+    if (attrs.has_round_mode && !fp8_target && round_token != "R") {
+      return reject(pair + ": this conversion goes through float32, which "
+                           "pins rounding to R; the requested round=\"" +
+                           attrs.round + "\" cannot be honoured");
+    }
+    if (attrs.has_round_mode && fp8_target &&
+        Fp8AllowedRoundings().count(round_token) == 0) {
+      std::ostringstream oss;
+      oss << pair << ": rounding mode " << round_token << " (from round=\""
+          << attrs.round << "\") is not supported by the FP8 conversion policy";
+      return reject(oss.str());
+    }
+    if (attrs.has_sat && attrs.sat && !fp8_target) {
+      return reject(pair + ": this conversion goes through float32, which pins "
+                           "a per-step saturation policy; the requested "
+                           "sat=True cannot be honoured");
+    }
+    VectorCastPlan plan;
+    std::string why;
+    if (!BuildThroughFloat32Steps(from, to, &plan.steps, &why)) {
+      return reject(pair + ": " + fallback);
+    }
+    if (fp8_target && !plan.steps.empty()) {
+      VectorCastStep &last = plan.steps.back();
+      if (attrs.has_round_mode) {
+        last.rounding = round_token;
+      }
+      if (attrs.has_sat) {
+        last.saturate = attrs.sat ? "SAT" : "NOSAT";
+      }
+    }
+    return CastPlan{plan};
+  };
+
+  // A bool element has no VMI conversion primitive: a bool vector is a mask
+  // register rather than a value register, so these pairs need a mask
+  // compare/select lowering the conversion matrix does not expose yet.
+  if (from.is_bool() || to.is_bool()) {
+    return reject(pair + ": a bool element needs a mask compare/select "
+                         "lowering, which the VMI conversion matrix does not "
+                         "expose yet");
+  }
+
   const bool from_fp8 = IsSupportedFloat8(from);
   const bool to_fp8 = IsSupportedFloat8(to);
   if (from_fp8 || to_fp8) {
     if (from_fp8 && to_fp8) {
-      return reject(pair + ": conversions between the two FP8 types are not "
-                           "supported (they are not a reinterpretation)");
+      return plan_through_f32(
+          /*fp8_target=*/true,
+          "conversions between the two FP8 types are not a reinterpretation");
     }
     VectorCastPlan plan;
     if (from_fp8 && to.is_float() && to.bits() == 32) {
@@ -1512,9 +1676,9 @@ PlanVectorValueCast(const CastNode *cast, const CastContext &context,
     }
     if (to_fp8) {
       if (!(from.is_float() && from.bits() == 32)) {
-        return reject(pair + ": the FP8 conversion instructions take a "
-                             "float32 source; convert to float32 explicitly "
-                             "first");
+        return plan_through_f32(
+            /*fp8_target=*/true,
+            "the FP8 conversion instructions take a float32 source");
       }
       const std::set<std::string> &allowed = Fp8AllowedRoundings();
       const std::string token = attrs.has_round_mode ? round_token : "R";
@@ -1531,19 +1695,21 @@ PlanVectorValueCast(const CastNode *cast, const CastContext &context,
                             (attrs.has_sat && !attrs.sat) ? "NOSAT" : "SAT"});
       return CastPlan{plan};
     }
-    return reject(pair + ": FP8 -> FP16/BF16 and FP8 <-> integer are out of "
-                         "scope; convert through float32 explicitly");
+    return plan_through_f32(
+        /*fp8_target=*/false,
+        "FP8 -> FP16/BF16 and FP8 <-> integer have no single instruction");
   }
   const bool from_float = from.is_float() || from.is_bfloat16();
   const bool to_float = to.is_float() || to.is_bfloat16();
   if (from_float && to_float) {
-    if (attrs.has_round_mode) {
-      return reject(pair + ": this conversion does not accept a rounding mode");
-    }
     const bool from_f32 = from.is_float() && from.bits() == 32;
     const bool to_f32 = to.is_float() && to.bits() == 32;
     VectorCastPlan plan;
     if (!from_f32 && to_f32) {
+      if (attrs.has_round_mode) {
+        return reject(pair + ": this conversion does not accept a rounding "
+                             "mode");
+      }
       if (attrs.has_sat) {
         return reject(pair + ": this direction does not accept a saturation "
                              "mode");
@@ -1554,6 +1720,10 @@ PlanVectorValueCast(const CastNode *cast, const CastContext &context,
       return CastPlan{plan};
     }
     if (from_f32 && !to_f32) {
+      if (attrs.has_round_mode) {
+        return reject(pair + ": this conversion does not accept a rounding "
+                             "mode");
+      }
       if (attrs.has_sat && attrs.sat) {
         return reject(pair + ": this conversion accepts only sat=False "
                              "(NOSAT)");
@@ -1563,12 +1733,13 @@ PlanVectorValueCast(const CastNode *cast, const CastContext &context,
           {VectorCastOp::kNonIntegerConvert, from, to, "R", "NOSAT"});
       return CastPlan{plan};
     }
-    return reject(pair + ": cross-family f16 <-> bf16 narrowing has no "
-                         "validated rounding semantics; convert through "
-                         "float32 explicitly");
+    return plan_through_f32(
+        /*fp8_target=*/false,
+        "cross-family f16 <-> bf16 narrowing has no validated semantics");
   }
-  return reject(pair + ": float <-> integer conversions need per-combination "
-                       "rounding/overflow validation");
+  return plan_through_f32(
+      /*fp8_target=*/false,
+      "float <-> integer conversions need per-combination validation");
 }
 
 } // namespace

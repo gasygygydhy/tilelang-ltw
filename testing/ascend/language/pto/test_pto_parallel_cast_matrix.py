@@ -550,27 +550,24 @@ def test_unknown_annotation_is_rejected():
 
 
 @pytest.mark.pto
-def test_float_int_conversion_is_rejected():
-    _expect_lower_error(
-        _ann_kernel("float32", "int32", 128, {}),
-        "float <-> integer conversions need per-combination",
-    )
+def test_float_int_conversion_lowers_through_float32():
+    # float32 -> int32 has no validated single-instruction plan, so it becomes
+    # the equivalent one-rung chain through float32.
+    lines = _cast_lines(_lower_source(_cast_kernel("float32", "int32", 128)))
+    assert len(lines) == 1, lines
+    assert "vmi.vcvt" in lines[0]
 
 
 @pytest.mark.pto
-def test_f16_bf16_cross_family_is_rejected():
-    _expect_lower_error(
-        _ann_kernel("float16", "bfloat16", 128, {}),
-        "cross-family f16 <-> bf16",
-    )
+def test_f16_bf16_cross_family_lowers_through_float32():
+    lines = _cast_lines(_lower_source(_cast_kernel("float16", "bfloat16", 128)))
+    assert len(lines) == 2, lines
 
 
 @pytest.mark.pto
-def test_fp8_to_half_is_rejected():
-    _expect_lower_error(
-        _fp8_kernel("float8_e4m3fn", "float16", 128),
-        "FP8 -> FP16/BF16 and FP8 <-> integer are out of scope",
-    )
+def test_fp8_to_half_lowers_through_float32():
+    lines = _cast_lines(_lower_source(_fp8_kernel("float8_e4m3fn", "float16", 128)))
+    assert len(lines) == 2, lines
 
 
 @pytest.mark.pto
